@@ -180,8 +180,7 @@ public class Bridge {
 		} else {
 			formattedText = message.decoratedContent();
 		}
-		MutableComponent bridgeText =
-			MutableComponent.create(new BridgeTextContent(formattedText));
+		MutableComponent bridgeText = MutableComponent.create(new BridgeTextContent(formattedText));
 		this.server.getPlayerList().broadcastSystemMessage(bridgeText, false);
 	}
 

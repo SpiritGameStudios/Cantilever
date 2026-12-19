@@ -58,10 +58,8 @@ public class BridgeEvents {
 
 		ServerMessageEvents.COMMAND_MESSAGE.register((message, source, parameters) -> {
 			if (message.decoratedContent().getContents() instanceof BridgeTextContent) return;
-			if (source.isPlayer()) {
-				BridgeEvents.bridge.sendWebhookMessageM2D(message.decoratedContent(), source.getServer(), source.getPlayer());
-				return;
-			}
+			if (source.isPlayer()) return;
+
 			BridgeEvents.bridge.sendBasicMessageM2D(CantileverConfig.INSTANCE.gameEventFormat.value().formatted(message.decoratedContent().getString()));
 		});
 
