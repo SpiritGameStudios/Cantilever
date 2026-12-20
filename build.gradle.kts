@@ -61,14 +61,16 @@ dependencies {
 	implementation(libs.jda) { exclude(module = "opus-java") }
 	shadow(libs.jda) { exclude(module = "opus-java") }
 
-	implementation(libs.discordwebhooks)
-	shadow(libs.discordwebhooks)
+	// Exclude okhttp, discord-webhooks hasn't been updated and the okhttp version it uses is vulnerable to CVE-2026-129482
+	// JDA has okhttp-jvm, so it's fine to exclude here, and JDA's okhttp is up-to-date
+	implementation(libs.discordwebhooks) { exclude(module = "okhttp") }
+	shadow(libs.discordwebhooks) { exclude(module = "okhttp") }
 
 	implementation(libs.styled.chat)
 	implementation(libs.pb4.api.predicate)
 	implementation(libs.pb4.api.placeholder)
 	implementation(libs.pb4.api.playerdata)
-	implementation(libs.fabric.permissions)
+	// implementation(libs.fabric.permissions)
 }
 
 tasks.processResources {

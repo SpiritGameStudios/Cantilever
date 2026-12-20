@@ -20,8 +20,8 @@ public record BridgeTextContent(Component content) implements ComponentContents 
 	); */
 
 	@Override
-	public <T> @NonNull Optional<T> visit(FormattedText.@NonNull ContentConsumer<T> visitor) {
-		Optional<T> visitResult = content.visit(visitor);
+	public <T> @NonNull Optional<T> visitUnbounded(FormattedText.@NonNull ContentConsumer<T> visitor) {
+		Optional<T> visitResult = content.visitUnbounded(visitor);
 		if (visitResult.isEmpty()) {
 			// This is a workaround for the game resolving the Bridge content as empty. Don't ask why!
 			return visitor.accept("");
@@ -35,7 +35,7 @@ public record BridgeTextContent(Component content) implements ComponentContents 
 	}
 
 	@Override
-	public <T> @NonNull Optional<T> visit(FormattedText.@NonNull StyledContentConsumer<T> visitor, @NonNull Style style) {
-		return content.visit(visitor, style);
+	public <T> @NonNull Optional<T> visitUnbounded(FormattedText.@NonNull StyledContentConsumer<T> visitor, @NonNull Style style) {
+		return content.visitUnbounded(visitor, style);
 	}
 }
